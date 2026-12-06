@@ -65,9 +65,16 @@ export const FinancePortalPage: React.FC<FinancePortalPageProps> = ({
             <img
               src="/images/sector_finance.jpg"
               alt={copy.breadcrumbCurrent}
-              className="w-full h-full object-cover opacity-25"
+              className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#01172E]/90 via-[#041630]/85 to-[#041630]" />
+            <div
+              className={`absolute inset-0 ${
+                isRtl
+                  ? 'bg-gradient-to-l from-[#01172E]/90 via-[#041630]/55 to-transparent'
+                  : 'bg-gradient-to-r from-[#01172E]/90 via-[#041630]/55 to-transparent'
+              }`}
+            />
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#041630] to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

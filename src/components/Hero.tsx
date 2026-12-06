@@ -18,8 +18,8 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section id="home" className="relative min-h-[88vh] flex items-center justify-center pt-14 pb-16 overflow-hidden bg-[#041630]">
       
-      {/* Background Image from New MAYSORA Group Identity */}
-      <div className="absolute inset-0 z-0">
+      {/* Background Image from New MAYSORA Group Identity (Clear without heavy tint) */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <img
           src="/images/sector_travel.jpg"
           alt={isRtl ? "الكعبة المشرفة والطيران - مجموعة ميسورا لخدمات الحج والعمرة" : "Masjid al-Haram Kaaba - MAYSORA Group Hajj and Umrah"}
@@ -27,11 +27,9 @@ export const Hero: React.FC<HeroProps> = ({
           height={810}
           loading="eager"
           decoding="async"
-          className="w-full h-full object-cover object-center opacity-50"
+          className="w-full h-full object-cover object-center"
         />
-        {/* Royal Navy Gradient Mask matching Group Identity */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#01172E]/88 via-[#041630]/78 to-[#041630]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,178,90,0.12)_0%,transparent_70%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#041630] to-transparent" />
       </div>
 
       {/* Decorative Golden Ambient Curves */}
@@ -50,7 +48,7 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Main Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-6 leading-tight drop-shadow-[0_4px_18px_rgba(1,16,38,0.95)]">
           <span className="sr-only">مجموعة ميسورا لخدمات الحج والعمرة الفاخرة والاقتصادية • MAYSORA Group</span>
           <span className="block text-[#F4EFE4] font-arabic-heading font-serif-en">
             {t.hero.title}
@@ -61,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({
         </h1>
 
         {/* Subheadline */}
-        <p className="max-w-3xl mx-auto text-base sm:text-xl text-[#D3CBB9] font-light leading-relaxed mb-10">
+        <p className="max-w-3xl mx-auto text-base sm:text-xl text-[#F4EFE4] font-medium leading-relaxed mb-10 drop-shadow-[0_2px_12px_rgba(1,16,38,0.95)]">
           {t.hero.subtitle}
         </p>
 

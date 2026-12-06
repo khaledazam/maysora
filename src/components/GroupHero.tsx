@@ -61,41 +61,41 @@ export const GroupHero: React.FC<GroupHeroProps> = ({
     <section id="home" className="relative pt-20 pb-14 bg-[#041630] overflow-hidden">
       {/* Panoramic Borg El Arab + Alexandria Skyline Background */}
       <div className="relative">
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src="/images/group_hero_bg.jpg"
             alt="مجموعة ميسورا - من برج العرب إلى آفاق عالمية"
-            className="w-full h-full object-cover object-center opacity-55"
+            className="w-full h-full object-cover object-center"
             loading="eager"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#01172E]/85 via-[#041630]/70 to-[#041630]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,178,90,0.12)_0%,transparent_65%)]" />
+          {/* Minimal bottom edge blend only so the photo stays clear and vivid without any blue tint layer */}
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#041630] to-transparent" />
         </div>
 
         {/* Hero Headline & Primary CTAs */}
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#01172E]/80 border border-[#D4B25A]/40 backdrop-blur-md mb-5">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#01172E]/85 border border-[#D4B25A]/55 backdrop-blur-md mb-5 shadow-lg">
             <span className="w-2 h-2 rounded-full bg-[#D4B25A]" />
             <span className="text-xs sm:text-sm font-bold text-[#D4B25A] tracking-wide">
               {copy.eyebrow}
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-arabic-heading text-[#F4EFE4] leading-tight mb-3 drop-shadow-lg">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-arabic-heading text-[#F4EFE4] leading-tight mb-3 drop-shadow-[0_4px_18px_rgba(1,16,38,0.95)]">
             {copy.headline}
           </h1>
 
-          <div className="font-mono text-xs sm:text-sm tracking-[0.28em] text-[#D4B25A]/90 font-semibold mb-4">
+          <div className="font-mono text-xs sm:text-sm tracking-[0.28em] text-[#FFF0B3] font-bold mb-4 drop-shadow-[0_2px_10px_rgba(1,16,38,0.95)]">
             {copy.brandEn}
           </div>
 
-          <p className="max-w-3xl mx-auto text-base sm:text-lg text-[#F4EFE4]/90 leading-relaxed mb-2">
+          <p className="max-w-3xl mx-auto text-base sm:text-lg text-[#F4EFE4] font-medium leading-relaxed mb-2 drop-shadow-[0_2px_12px_rgba(1,16,38,0.95)]">
             {copy.subtitle}
           </p>
 
-          <div className="flex items-center justify-center gap-3 text-xs sm:text-sm text-[#D3CBB9] mb-8">
+          <div className="flex items-center justify-center gap-3 text-xs sm:text-sm text-[#FFF0B3] mb-8 drop-shadow-[0_2px_10px_rgba(1,16,38,0.95)]">
             <span className="hidden sm:inline-block w-12 h-[1px] bg-gradient-to-l from-[#D4B25A] to-transparent" />
-            <span className="font-semibold text-[#FFF0B3]">{copy.originLine}</span>
+            <span className="font-bold text-[#FFF0B3]">{copy.originLine}</span>
             <span className="hidden sm:inline-block w-12 h-[1px] bg-gradient-to-r from-[#D4B25A] to-transparent" />
           </div>
 
@@ -145,8 +145,8 @@ export const GroupHero: React.FC<GroupHeroProps> = ({
             <div
               className={`absolute inset-0 ${
                 isRtl
-                  ? 'bg-gradient-to-l from-[#01172E]/95 via-[#041630]/88 to-[#041630]/55'
-                  : 'bg-gradient-to-r from-[#01172E]/95 via-[#041630]/88 to-[#041630]/55'
+                  ? 'bg-gradient-to-l from-[#01172E]/90 via-[#041630]/50 to-transparent'
+                  : 'bg-gradient-to-r from-[#01172E]/90 via-[#041630]/50 to-transparent'
               }`}
             />
 
@@ -202,8 +202,8 @@ export const GroupHero: React.FC<GroupHeroProps> = ({
             <div
               className={`absolute inset-0 ${
                 isRtl
-                  ? 'bg-gradient-to-l from-[#01172E]/95 via-[#041630]/82 to-[#041630]/45'
-                  : 'bg-gradient-to-r from-[#01172E]/95 via-[#041630]/82 to-[#041630]/45'
+                  ? 'bg-gradient-to-l from-[#01172E]/90 via-[#041630]/45 to-transparent'
+                  : 'bg-gradient-to-r from-[#01172E]/90 via-[#041630]/45 to-transparent'
               }`}
             />
 
