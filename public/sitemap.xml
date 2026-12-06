@@ -2,39 +2,71 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  
-  <!-- Canonical Homepage -->
+
+  <!-- Group Home Portal (Primary Umbrella Entity) -->
   <url>
     <loc>https://www.maysoragroup.com/</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    
-    <!-- Valid Image Sitemap Entries -->
+
+    <image:image>
+      <image:loc>https://www.maysoragroup.com/images/group_hero_bg.jpg</image:loc>
+      <image:title>مجموعة ميسورا — نرى أبعد ونبني للمستقبل</image:title>
+      <image:caption>الهوية البصرية الرسمية لمجموعة ميسورا من برج العرب الإسكندرية إلى آفاق عالمية</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.maysoragroup.com/images/logo_navy.png</image:loc>
+      <image:title>شعار مجموعة ميسورا الرسمي MAYSORA Group</image:title>
+      <image:caption>الشعار الرسمي لمجموعة ميسورا للاستشارات المحاسبية والمالية والسياحة والحج والعمرة</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.maysoragroup.com/images/sector_finance.jpg</image:loc>
+      <image:title>قطاع الاستشارات المحاسبية والمالية وحلول الأعمال</image:title>
+      <image:caption>تقارير Power BI وأتمتة الأنظمة المحاسبية ودراسات الجدوى للشركات</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.maysoragroup.com/images/sector_travel.jpg</image:loc>
+      <image:title>قطاع السياحة والحج والعمرة VIP</image:title>
+      <image:caption>برامج الحج والعمرة الفاخرة والاقتصادية وحجز فنادق الحرم</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Accounting & Financial Advisory Division -->
+  <url>
+    <loc>https://www.maysoragroup.com/finance</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+
+    <image:image>
+      <image:loc>https://www.maysoragroup.com/images/sector_finance.jpg</image:loc>
+      <image:title>الاستشارات المحاسبية والمالية ولوحات Power BI - مجموعة ميسورا</image:title>
+      <image:caption>أتمتة الأنظمة المحاسبية وتقارير Power BI ودراسات الجدوى بإشراف المدير المالي رمضان عبدالعزيز</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.maysoragroup.com/images/group_hero_bg.jpg</image:loc>
+      <image:title>حلول مالية ذكية لقرارات أوضح — مجموعة ميسورا</image:title>
+      <image:caption>استشارات محاسبية ومالية للشركات في السعودية ومصر والعالم</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Travel, Hajj & Umrah VIP Division -->
+  <url>
+    <loc>https://www.maysoragroup.com/hajj</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+
     <image:image>
       <image:loc>https://www.maysoragroup.com/images/648211000.jpg.jpeg</image:loc>
       <image:title>إطلالة الكعبة المشرفة من أجنحة فندق الصفوة رويال أوركيد مكة</image:title>
-      <image:caption>إطلالة بانورامية مباشرة من غرفة النوم على الكعبة المشرفة وصحن الطواف - مكتب ميسورا</image:caption>
+      <image:caption>إطلالة بانورامية مباشرة على الكعبة المشرفة وصحن الطواف - مجموعة ميسورا</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.maysoragroup.com/images/534253758.jpg.jpeg</image:loc>
       <image:title>واجهة فندق الصفوة رويال أوركيد مكة المكرمة</image:title>
       <image:caption>أبراج الصفوة أمام بوابة الملك عبد العزيز للحرم المكي الشريف مباشرة</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.maysoragroup.com/images/648222270.jpg.jpeg</image:loc>
-      <image:title>بوفيه الحلويات والمخبوزات الفاخر 5 نجوم - فندق الصفوة</image:title>
-      <image:caption>بوفيه الحلويات الشرقية والغربية الفاخر لضيوف ميسورا في فندق الصفوة</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.maysoragroup.com/images/648222260.jpg.jpeg</image:loc>
-      <image:title>بوفيه الأطباق الملكية الساخنة - فندق الصفوة رويال أوركيد</image:title>
-      <image:caption>أطباق وبوفيهات طهاة عالميين لضيوف كبار الشخصيات</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.maysoragroup.com/images/648222272.jpg.jpeg</image:loc>
-      <image:title>بوفيه السلطات والمقبلات الطازجة - فندق الصفوة رويال أوركيد</image:title>
-      <image:caption>تشكيلة مقبلات ومأكولات طازجة فاخرة</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.maysoragroup.com/images/648210979.jpg.jpeg</image:loc>
@@ -43,23 +75,13 @@
     </image:image>
     <image:image>
       <image:loc>https://www.maysoragroup.com/images/hajj_vip.webp</image:loc>
-      <image:title>باقات الحج الملكية الفاخرة VIP 1447</image:title>
-      <image:caption>خدمات الحج الملكي الميسرة وطيران خاص لكبار الشخصيات</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.maysoragroup.com/images/fin_consult.webp</image:loc>
-      <image:title>خدمات الكونسيرج الخاص والمرافقة الميدانية على مدار الساعة</image:title>
-      <image:caption>إشراف شخصي متكامل ومرافقون معتمدون لخدمة كبار الشخصيات</image:caption>
+      <image:title>باقات الحج الملكية الفاخرة VIP</image:title>
+      <image:caption>خدمات الحج الملكي وطيران خاص لكبار الشخصيات</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.maysoragroup.com/images/hero_bg.webp</image:loc>
       <image:title>المسجد الحرام والكعبة المشرفة</image:title>
-      <image:caption>رحلة إيمانية ملكية في رحاب الحرم المكي الشريف مع ميسورا</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.maysoragroup.com/images/logo.webp</image:loc>
-      <image:title>شعار مكتب ميسورا لخدمات الحج والعمرة الفاخرة</image:title>
-      <image:caption>مكتب ميسورا MAYSORA</image:caption>
+      <image:caption>رحلة إيمانية ملكية في رحاب الحرم المكي الشريف مع مجموعة ميسورا</image:caption>
     </image:image>
   </url>
 

@@ -63,7 +63,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
     const rtlDir = isEn ? 'ltr' : 'rtl';
     const titleText = isEn
       ? 'MAYSORA Luxury Concierge - Executive Portfolio 2026'
-      : 'مكتب ميسورا - دليل باقات الحج والعمرة الفاخرة والخدمات الملكية 2026';
+      : 'مجموعة ميسورا - دليل باقات الحج والعمرة الفاخرة والخدمات الملكية 2026';
 
     printWindow.document.write(`
       <!DOCTYPE html>
@@ -75,20 +75,20 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
           @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap');
           body {
             font-family: ${isEn ? "'Playfair Display', serif" : "'Cairo', sans-serif"};
-            background-color: #0D0D0D;
-            color: #F8F5F0;
+            background-color: #041630;
+            color: #F4EFE4;
             padding: 40px;
             margin: 0;
             line-height: 1.6;
           }
           .header {
             text-align: center;
-            border-bottom: 2px solid #D4AF37;
+            border-bottom: 2px solid #D4B25A;
             padding-bottom: 30px;
             margin-bottom: 40px;
           }
           .gold-text {
-            color: #D4AF37;
+            color: #D4B25A;
           }
           .title {
             font-size: 28px;
@@ -97,12 +97,12 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
           }
           .subtitle {
             font-size: 14px;
-            color: #C0B7A6;
+            color: #D3CBB9;
           }
           .badge {
             display: inline-block;
             background: rgba(212, 175, 55, 0.15);
-            border: 1px solid #D4AF37;
+            border: 1px solid #D4B25A;
             padding: 4px 16px;
             border-radius: 20px;
             font-size: 12px;
@@ -115,18 +115,18 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
             margin-bottom: 40px;
           }
           .card {
-            background: #141414;
+            background: #01172E;
             border: 1px solid rgba(212, 175, 55, 0.3);
             border-radius: 16px;
             padding: 24px;
           }
           .card h3 {
             margin-top: 0;
-            color: #D4AF37;
+            color: #D4B25A;
             font-size: 18px;
           }
           .card p {
-            color: #C0B7A6;
+            color: #D3CBB9;
             font-size: 13px;
           }
           .footer {
@@ -134,7 +134,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
             border-top: 1px solid rgba(212, 175, 55, 0.2);
             padding-top: 20px;
             font-size: 12px;
-            color: #C0B7A6;
+            color: #D3CBB9;
           }
           @media print {
             body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -178,7 +178,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
         </div>
 
         <div class="footer">
-          <p>جميع الحقوق محفوظة © مكتب ميسورا 2026 • للتواصل المباشر: 01011860173 - 01017776863</p>
+          <p>جميع الحقوق محفوظة © مجموعة ميسورا 2026 • للتواصل المباشر: 01011860173 - 01017776863</p>
         </div>
         <script>
           window.onload = function() {
@@ -202,13 +202,13 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-lg glass-gold-card rounded-3xl p-6 sm:p-8 border-2 border-[#D4AF37]/40 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#01172E]/88 backdrop-blur-md animate-fadeIn">
+      <div className="relative w-full max-w-lg glass-gold-card rounded-3xl p-6 sm:p-8 border-2 border-[#D4B25A]/40 shadow-2xl">
         
         {/* Close Button */}
         <button
           onClick={handleClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-black/40 text-[#C0B7A6] hover:text-[#D4AF37] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-full bg-[#041630]/75 text-[#D3CBB9] hover:text-[#D4B25A] transition-colors cursor-pointer"
           aria-label={t.modal.close}
         >
           <X className="w-5 h-5" />
@@ -216,13 +216,13 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
 
         {isDownloaded ? (
           <div className="py-8 text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-gold-gradient mx-auto flex items-center justify-center text-[#0D0D0D]">
+            <div className="w-16 h-16 rounded-full bg-gold-gradient mx-auto flex items-center justify-center text-[#041630]">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h3 className="text-2xl font-bold font-arabic-heading text-gold-gradient">
               {isEn ? 'Brochure Download Ready' : 'تم تجهيز الكتيب الرقمي بنجاح'}
             </h3>
-            <p className="text-sm text-[#C0B7A6] leading-relaxed max-w-sm mx-auto">
+            <p className="text-sm text-[#D3CBB9] leading-relaxed max-w-sm mx-auto">
               {isEn
                 ? 'Your PDF brochure has been generated. A copy has also been registered with your concierge advisor.'
                 : 'تم فتح وتجهيز نسختك الرقمية. كما تم إشعار فريق كونسيرج ميسورا للتواصل وتقديم أي استشارات إضافية.'}
@@ -231,7 +231,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
               <button
                 type="button"
                 onClick={triggerBrochureDownload}
-                className="px-6 py-2.5 rounded-full text-xs font-bold text-[#0D0D0D] bg-gold-gradient hover:brightness-110 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="px-6 py-2.5 rounded-full text-xs font-bold text-[#041630] bg-gold-gradient hover:brightness-110 flex items-center justify-center gap-2 cursor-pointer transition-all"
               >
                 <Download className="w-4 h-4" />
                 <span>{isEn ? 'Re-Download PDF' : 'إعادة تحميل الكتيب'}</span>
@@ -239,7 +239,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
               <button
                 type="button"
                 onClick={handleClose}
-                className="px-6 py-2.5 rounded-full text-xs font-semibold text-[#F8F5F0] bg-black/50 border border-[#D4AF37]/30 hover:bg-[#D4AF37]/10 cursor-pointer"
+                className="px-6 py-2.5 rounded-full text-xs font-semibold text-[#F4EFE4] bg-black/50 border border-[#D4B25A]/30 hover:bg-[#D4B25A]/10 cursor-pointer"
               >
                 <span>{isEn ? 'Close' : 'إغلاق'}</span>
               </button>
@@ -248,16 +248,16 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
         ) : (
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest">
+              <Sparkles className="w-4 h-4 text-[#D4B25A]" />
+              <span className="text-xs font-bold text-[#D4B25A] uppercase tracking-widest">
                 {isEn ? 'EXECUTIVE PORTFOLIO 2026' : 'الدليل الرقمي الحصري 2026'}
               </span>
             </div>
 
-            <h3 className="text-2xl font-bold font-arabic-heading text-[#F8F5F0] mb-2">
+            <h3 className="text-2xl font-bold font-arabic-heading text-[#F4EFE4] mb-2">
               {isEn ? 'Download Royal Packages Brochure' : 'تحميل الكتيب التعريفي للباقات الملكية'}
             </h3>
-            <p className="text-xs text-[#C0B7A6] leading-relaxed mb-6 font-light">
+            <p className="text-xs text-[#D3CBB9] leading-relaxed mb-6 font-light">
               {isEn
                 ? 'Get comprehensive details of our Royal Hajj, Executive Umrah, Private Aviation, and VIP Concierge services in an elegant PDF.'
                 : 'احصل على تفاصيل شاملة لرحلات الحج الملكي، العمرة التنفيذية، الطيران الخاص، وخدمات الكونسيرج الملكية في ملف رقمي فاخر.'}
@@ -265,7 +265,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
 
             <form onSubmit={handleDownload} className="space-y-4">
               <div>
-                <label htmlFor="brochureFullName" className="block text-xs font-semibold text-[#F8F5F0] mb-1.5">
+                <label htmlFor="brochureFullName" className="block text-xs font-semibold text-[#F4EFE4] mb-1.5">
                   {t.modal.fullName} *
                 </label>
                 <input
@@ -275,12 +275,12 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.modal.fullNamePlaceholder}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0D0D0D] border border-[#D4AF37]/30 text-sm text-[#F8F5F0] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#041630] border border-[#D4B25A]/30 text-sm text-[#F4EFE4] focus:outline-none focus:border-[#D4B25A]"
                 />
               </div>
 
               <div>
-                <label htmlFor="brochurePhone" className="block text-xs font-semibold text-[#F8F5F0] mb-1.5">
+                <label htmlFor="brochurePhone" className="block text-xs font-semibold text-[#F4EFE4] mb-1.5">
                   {t.modal.phone} (WhatsApp) *
                 </label>
                 <input
@@ -290,12 +290,12 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+966 50 000 0000"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0D0D0D] border border-[#D4AF37]/30 text-sm text-[#F8F5F0] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#041630] border border-[#D4B25A]/30 text-sm text-[#F4EFE4] focus:outline-none focus:border-[#D4B25A]"
                 />
               </div>
 
               <div>
-                <label htmlFor="brochureEmail" className="block text-xs font-semibold text-[#F8F5F0] mb-1.5">
+                <label htmlFor="brochureEmail" className="block text-xs font-semibold text-[#F4EFE4] mb-1.5">
                   {t.modal.email} ({isEn ? 'Optional' : 'اختياري للإرسال'})
                 </label>
                 <input
@@ -304,14 +304,14 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="example@domain.com"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0D0D0D] border border-[#D4AF37]/30 text-sm text-[#F8F5F0] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#041630] border border-[#D4B25A]/30 text-sm text-[#F4EFE4] focus:outline-none focus:border-[#D4B25A]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-full text-sm font-bold text-[#0D0D0D] bg-gold-gradient hover:brightness-110 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all mt-4 disabled:opacity-75 disabled:cursor-not-allowed"
+                className="w-full py-3.5 rounded-full text-sm font-bold text-[#041630] bg-gold-gradient hover:brightness-110 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all mt-4 disabled:opacity-75 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>
@@ -326,8 +326,8 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                 )}
               </button>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-[#C0B7A6]/70 pt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <div className="flex items-center justify-center gap-2 text-[11px] text-[#D3CBB9]/70 pt-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#D4B25A]" />
                 <span>{t.modal.privacyBadge}</span>
               </div>
             </form>

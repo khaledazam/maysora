@@ -283,12 +283,14 @@ export function deleteBooking(id: string): AdminBooking[] {
   return updated;
 }
 
-export function addNewAdminBooking(booking: Omit<AdminBooking, 'id' | 'createdAt' | 'isArchived'>): AdminBooking[] {
+export function addNewAdminBooking(
+  booking: Omit<AdminBooking, 'id' | 'createdAt' | 'isArchived'> & { id?: string; createdAt?: string }
+): AdminBooking[] {
   const current = getAdminBookings();
   const newBooking: AdminBooking = {
     ...booking,
-    id: `BK-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
-    createdAt: new Date().toISOString(),
+    id: booking.id || `BK-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
+    createdAt: booking.createdAt || new Date().toISOString(),
     isArchived: false,
   };
   const updated = [newBooking, ...current];
@@ -341,7 +343,7 @@ export function exportBookingsToCSV(bookings: AdminBooking[]): void {
     umrah: 'عمرة VIP',
     luxury_tourism: 'سياحة وترفيه فاخر',
     business_travel: 'رحلة عمل واستثمار',
-    financial_advisory: 'خدمات كونسيرج ورعاية خاصة',
+    financial_advisory: 'استشارات محاسبية ومالية',
   };
 
   const rows = bookings.map((b) => [

@@ -25,8 +25,7 @@ import {
   Tag,
   QrCode,
   ShieldCheck,
-  Hotel,
-  Crown
+  Hotel
 } from 'lucide-react';
 import { WhatsAppScannerSettings } from './WhatsAppScannerSettings';
 import { PackagePricingManager } from './PackagePricingManager';
@@ -40,6 +39,7 @@ import type {
 } from '../../services/adminService';
 import {
   getAdminBookings,
+  saveAdminBookings,
   updateBookingStatus,
   updateBookingDetails,
   toggleArchiveBooking,
@@ -49,6 +49,7 @@ import {
   addNewAdminBooking,
   exportBookingsToCSV,
   getClientProfiles,
+  saveClientProfiles,
   addTripToClientProfile,
   updateOrCreateClientProfile
 } from '../../services/adminService';
@@ -133,11 +134,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
         fetchClientProfilesFromSupabase()
       ]);
 
-      if (cloudBookings && cloudBookings.length > 0) {
+      if (cloudBookings !== null) {
         setBookings(cloudBookings);
+        saveAdminBookings(cloudBookings);
       }
-      if (cloudProfiles && cloudProfiles.length > 0) {
+      if (cloudProfiles !== null) {
         setProfiles(cloudProfiles);
+        saveClientProfiles(cloudProfiles);
       }
     } catch {
       // Keep local state if network unavailable
@@ -370,6 +373,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
     const confirmed = activeBookings.filter(b => b.status === 'confirmed').length;
     const tourismTrips = bookings.filter(b => b.tripType === 'luxury_tourism').length;
     const hajjUmrahTrips = bookings.filter(b => b.tripType === 'hajj' || b.tripType === 'umrah').length;
+    const financialLeads = bookings.filter(b => b.tripType === 'financial_advisory').length;
     
     // Trips coming within next 7 days
     const now = new Date();
@@ -382,7 +386,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
       return tDate >= now && tDate <= next7Days;
     }).length;
 
-    return { totalLeads, totalClients, confirmed, tourismTrips, hajjUmrahTrips, upcomingThisWeek };
+    return { totalLeads, totalClients, confirmed, tourismTrips, hajjUmrahTrips, financialLeads, upcomingThisWeek };
   }, [activeBookings, profiles, bookings]);
 
   const statusLabels: Record<BookingStatus, { label: string; color: string; bg: string }> = {
@@ -399,7 +403,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
     umrah: { label: 'عمرة VIP', icon: Building, color: 'text-emerald-300', bg: 'bg-emerald-950/40 border-emerald-500/30' },
     luxury_tourism: { label: 'سياحة وترفيه عالمي', icon: Palmtree, color: 'text-cyan-300', bg: 'bg-cyan-950/40 border-cyan-500/30' },
     business_travel: { label: 'رحلة عمل واستثمار', icon: Briefcase, color: 'text-indigo-300', bg: 'bg-indigo-950/40 border-indigo-500/30' },
-    financial_advisory: { label: 'كونسيرج وخدمات خاصة', icon: Crown, color: 'text-purple-300', bg: 'bg-purple-950/40 border-purple-500/30' },
+    financial_advisory: { label: 'استشارات محاسبية ومالية', icon: Briefcase, color: 'text-[#D4B25A]', bg: 'bg-[#0A2148] border-[#D4B25A]/50' },
   };
 
   const tierConfig: Record<ClientProfile['tier'], { label: string; badge: string; border: string }> = {
@@ -412,7 +416,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
   const getWhatsAppLink = (phone: string, name: string) => {
     const cleanPhone = phone.replace(/[^0-9]/g, '');
     const message = encodeURIComponent(
-      `السلام عليكم ورحمة الله وبركاته، سعادة ${name} المحترم.\nمعكم مكتب ميسورا لخدمات الحج والعمرة الفاخرة والكونسيرج والسياحة الملكية. نسعد بتواصلكم ونود متابعة تفاصيل رحلتكم وتقديم أرقى التسهيلات لكريمتكم.`
+      `السلام عليكم ورحمة الله وبركاته، سعادة ${name} المحترم.\nمعكم مجموعة ميسورا لخدمات الحج والعمرة الفاخرة والكونسيرج والسياحة الملكية. نسعد بتواصلكم ونود متابعة تفاصيل رحلتكم وتقديم أرقى التسهيلات لكريمتكم.`
     );
     return `https://wa.me/${cleanPhone}?text=${message}`;
   };
@@ -643,7 +647,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
         {activeTab === 'overview' && (
           <div className="space-y-8 animate-fadeIn">
             {/* KPI Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               <div className="bg-[#141414] border border-[#D4AF37]/30 rounded-2xl p-5 relative overflow-hidden">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-bold text-[#C0B7A6]">الملفات الدائمة للعملاء</span>
@@ -654,6 +658,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
                 <div className="text-3xl font-bold text-[#F8F5F0] font-serif mb-1">{stats.totalClients}</div>
                 <p className="text-[11px] text-amber-400 font-medium">
                   عملاء مسجل تاريخهم وتفضيلاتهم بالكامل
+                </p>
+              </div>
+
+              <div className="bg-[#0A2148] border border-[#D4B25A]/50 rounded-2xl p-5 relative overflow-hidden">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-bold text-[#D3CBB9]">استشارات محاسبية ومالية</span>
+                  <div className="w-9 h-9 rounded-xl bg-[#D4B25A]/15 flex items-center justify-center text-[#D4B25A]">
+                    <Briefcase className="w-4 h-4" />
+                  </div>
+                </div>
+                <div className="text-3xl font-bold text-[#F4EFE4] font-serif mb-1">{stats.financialLeads}</div>
+                <p className="text-[11px] text-[#D4B25A] font-medium">
+                  Power BI، أتمتة أنظمة، جدوى ومحاسبة
                 </p>
               </div>
 
@@ -971,7 +988,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
                   <option value="umrah">عمرة VIP</option>
                   <option value="luxury_tourism">سياحة وترفيه عالمي</option>
                   <option value="business_travel">رحلات عمل واستثمار</option>
-                  <option value="financial_advisory">كونسيرج وخدمات خاصة</option>
+                  <option value="financial_advisory">استشارات محاسبية ومالية</option>
                 </select>
               </div>
 
@@ -1575,7 +1592,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
                     <option value="hajj">باقة حج ملكي VIP</option>
                     <option value="umrah">عمرة VIP فاخرة</option>
                     <option value="business_travel">رحلة عمل واستثمار</option>
-                    <option value="financial_advisory">كونسيرج ملكي وخدمات خاصة</option>
+                    <option value="financial_advisory">استشارات محاسبية ومالية</option>
                   </select>
                 </div>
 
@@ -1765,7 +1782,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
                     <option value="umrah">عمرة VIP</option>
                     <option value="luxury_tourism">سياحة وترفيه عالمي</option>
                     <option value="business_travel">رحلات عمل واستثمار</option>
-                    <option value="financial_advisory">كونسيرج وخدمات خاصة</option>
+                    <option value="financial_advisory">استشارات محاسبية ومالية</option>
                   </select>
                 </div>
 
@@ -1932,7 +1949,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
                     <option value="hajj">حج ملكي فاخر</option>
                     <option value="luxury_tourism">سياحة وترفيه عالمي فاخر</option>
                     <option value="business_travel">رحلات عمل واستثمار</option>
-                    <option value="financial_advisory">كونسيرج وخدمات خاصة</option>
+                    <option value="financial_advisory">استشارات محاسبية ومالية</option>
                   </select>
                 </div>
 

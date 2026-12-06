@@ -1,11 +1,12 @@
 /**
  * Service to handle customer inquiries and lead submissions.
- * Sends leads to Google Sheets via Webhook (Google Apps Script)
- * and stores a resilient local backup in localStorage.
+ * Sends leads to Google Sheets via Webhook (Google Apps Script),
+ * persists to Supabase Cloud CRM, and saves locally for AdminDashboard.
  */
 
 import { getAttributionData, trackEvent } from './analytics';
 import { syncBookingToSupabase } from './supabaseClient';
+import { addNewAdminBooking, type TripType } from './adminService';
 
 export interface LeadData {
   name: string;
@@ -17,8 +18,35 @@ export interface LeadData {
   lang?: string;
 }
 
-export async function submitLeadToGoogleSheets(data: LeadData): Promise<{ success: boolean; message?: string }> {
-  // Configured via .env: VITE_GOOGLE_SHEETS_WEBHOOK_URL
+function classifyLead(serviceOrPackage: string): { tripType: TripType; destination: string } {
+  const lower = serviceOrPackage.toLowerCase();
+
+  if (lower.includes('حج') || lower.includes('hajj')) {
+    return { tripType: 'hajj', destination: 'مكة المكرمة والمشاعر' };
+  }
+  if (
+    lower.includes('عمرة') ||
+    lower.includes('umrah') ||
+    lower.includes('صفوة') ||
+    lower.includes('فيرمونت') ||
+    lower.includes('رافلز') ||
+    lower.includes('دار التوحيد')
+  ) {
+    return { tripType: 'umrah', destination: 'مكة المكرمة والمدينة المنورة' };
+  }
+  if (lower.includes('سياحة') || lower.includes('tourism') || lower.includes('travel')) {
+    return { tripType: 'luxury_tourism', destination: 'خدمات السفر والسياحة' };
+  }
+
+  return {
+    tripType: 'financial_advisory',
+    destination: 'استشارات محاسبية ومالية (الشركات / عن بُعد)',
+  };
+}
+
+export async function submitLeadToGoogleSheets(
+  data: LeadData
+): Promise<{ success: boolean; message?: string }> {
   const webhookUrl = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL;
   const utmAttribution = getAttributionData();
 
@@ -35,17 +63,43 @@ export async function submitLeadToGoogleSheets(data: LeadData): Promise<{ succes
     ...utmAttribution,
   };
 
+  const { tripType, destination } = classifyLead(payload.serviceOrPackage);
+  const bookingId = `BK-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const bookingSource = utmAttribution.utm_source
+    ? `${utmAttribution.utm_source} / ${payload.source}`
+    : payload.source;
+
   // Trigger conversion event in Analytics & Pixels
   trackEvent('lead_submitted', {
     source: data.source,
     service: payload.serviceOrPackage,
+    tripType,
     lang: data.lang,
   });
 
-  // 1. Send to Google Sheets if Webhook URL is configured
+  // 1. Always persist immediately to local Admin CRM so AdminDashboard sees it even offline
+  try {
+    addNewAdminBooking({
+      id: bookingId,
+      createdAt: payload.isoDate,
+      name: payload.name,
+      phone: payload.phone,
+      email: payload.email !== 'غير محدد' ? payload.email : undefined,
+      tripType,
+      destination,
+      serviceOrPackage: payload.serviceOrPackage,
+      status: 'new',
+      notes: payload.messageOrNotes !== 'لا توجد ملاحظات' ? payload.messageOrNotes : undefined,
+      source: bookingSource,
+      campaign: utmAttribution.utm_campaign,
+    });
+  } catch {
+    // Ignore localStorage quota issues
+  }
+
+  // 2. Send to Google Sheets if Webhook URL is configured
   if (webhookUrl && webhookUrl.startsWith('http')) {
     try {
-      // mode: 'no-cors' prevents CORS issues with Google Apps Script web apps
       await fetch(webhookUrl, {
         method: 'POST',
         mode: 'no-cors',
@@ -59,40 +113,25 @@ export async function submitLeadToGoogleSheets(data: LeadData): Promise<{ succes
     }
   }
 
-  // 2. Send to Supabase Cloud Database
+  // 3. Send to Supabase Cloud Database
   try {
     await syncBookingToSupabase({
-      id: `BK-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: bookingId,
       createdAt: payload.isoDate,
       name: payload.name,
       phone: payload.phone,
       email: payload.email !== 'غير محدد' ? payload.email : undefined,
-      tripType: payload.serviceOrPackage?.includes('حج')
-        ? 'hajj'
-        : payload.serviceOrPackage?.includes('عمرة')
-        ? 'umrah'
-        : payload.serviceOrPackage?.includes('سياحة')
-        ? 'luxury_tourism'
-        : 'financial_advisory',
-      destination: payload.serviceOrPackage?.includes('سياحة') ? 'وجهة سياحية فاخرة' : 'مكة المكرمة',
+      tripType,
+      destination,
       serviceOrPackage: payload.serviceOrPackage,
       status: 'new',
       isArchived: false,
       notes: payload.messageOrNotes !== 'لا توجد ملاحظات' ? payload.messageOrNotes : undefined,
-      source: utmAttribution.utm_source ? `${utmAttribution.utm_source} / ${payload.source}` : payload.source,
+      source: bookingSource,
       campaign: utmAttribution.utm_campaign,
     });
-  } catch (err) {
+  } catch {
     // Silently continue if offline
-  }
-
-  // 3. Always persist a local backup in localStorage so zero leads are ever lost
-  try {
-    const existing = JSON.parse(localStorage.getItem('maysora_leads_backup') || '[]');
-    existing.unshift(payload);
-    localStorage.setItem('maysora_leads_backup', JSON.stringify(existing.slice(0, 100)));
-  } catch (err) {
-    console.error('LocalStorage backup error:', err);
   }
 
   return { success: true, message: 'تم استلام بياناتك بنجاح' };

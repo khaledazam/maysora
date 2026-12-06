@@ -40,22 +40,22 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
   };
 
   return (
-    <section id="faq" className="relative py-24 bg-[#0D0D0D] overflow-hidden">
+    <section id="faq" className="relative py-24 bg-[#041630] overflow-hidden">
       
       {/* Background glow */}
-      <div className="absolute top-1/2 right-1/4 w-[500px] h-[500px] bg-[#D4AF37]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 w-[500px] h-[500px] bg-[#D4B25A]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs sm:text-sm font-bold tracking-widest text-[#D4AF37] uppercase mb-3 block">
+          <span className="text-xs sm:text-sm font-bold tracking-widest text-[#D4B25A] uppercase mb-3 block">
             {t.faq.sectionTag}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bold font-arabic-heading font-serif-en text-[#F8F5F0] mb-6">
+          <h2 className="text-3xl sm:text-5xl font-bold font-arabic-heading font-serif-en text-[#F4EFE4] mb-6">
             {t.faq.title}
           </h2>
-          <p className="text-base sm:text-lg text-[#C0B7A6] font-light leading-relaxed">
+          <p className="text-base sm:text-lg text-[#D3CBB9] font-light leading-relaxed">
             {t.faq.subtitle}
           </p>
         </div>
@@ -70,8 +70,8 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
             }}
             className={`px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeTab === 'all'
-                ? 'bg-gold-gradient text-[#0D0D0D] shadow-md font-bold'
-                : 'bg-black/50 border border-[#D4AF37]/25 text-[#C0B7A6] hover:text-[#D4AF37]'
+                ? 'bg-gold-gradient text-[#041630] shadow-md font-bold'
+                : 'bg-black/50 border border-[#D4B25A]/25 text-[#D3CBB9] hover:text-[#D4B25A]'
             }`}
           >
             {t.faq.allTab}
@@ -85,8 +85,8 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
             }}
             className={`px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeTab === 'hajj'
-                ? 'bg-gold-gradient text-[#0D0D0D] shadow-md font-bold'
-                : 'bg-black/50 border border-[#D4AF37]/25 text-[#C0B7A6] hover:text-[#D4AF37]'
+                ? 'bg-gold-gradient text-[#041630] shadow-md font-bold'
+                : 'bg-black/50 border border-[#D4B25A]/25 text-[#D3CBB9] hover:text-[#D4B25A]'
             }`}
           >
             {t.faq.hajjTab}
@@ -100,8 +100,8 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
             }}
             className={`px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               activeTab === 'financial'
-                ? 'bg-gold-gradient text-[#0D0D0D] shadow-md font-bold'
-                : 'bg-black/50 border border-[#D4AF37]/25 text-[#C0B7A6] hover:text-[#D4AF37]'
+                ? 'bg-gold-gradient text-[#041630] shadow-md font-bold'
+                : 'bg-black/50 border border-[#D4B25A]/25 text-[#D3CBB9] hover:text-[#D4B25A]'
             }`}
           >
             {t.faq.financialTab}
@@ -118,8 +118,8 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
                 key={index}
                 className={`glass-gold-card rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isOpen
-                    ? 'border-[#D4AF37]/60 shadow-lg shadow-[#D4AF37]/10 bg-gradient-to-b from-[#1A1A1A] to-[#121212]'
-                    : 'border-[#D4AF37]/20 hover:border-[#D4AF37]/40'
+                    ? 'border-[#D4B25A]/60 shadow-lg shadow-[#D4B25A]/10 bg-gradient-to-b from-[#0A2148] to-[#121212]'
+                    : 'border-[#D4B25A]/20 hover:border-[#D4B25A]/40'
                 }`}
               >
                 <button
@@ -129,24 +129,24 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                      isOpen ? 'bg-[#D4AF37] text-[#0D0D0D]' : 'bg-black/40 text-[#D4AF37] border border-[#D4AF37]/30'
+                      isOpen ? 'bg-[#D4B25A] text-[#041630]' : 'bg-[#041630]/75 text-[#D4B25A] border border-[#D4B25A]/30'
                     }`}>
                       <HelpCircle className="w-4 h-4" />
                     </div>
-                    <span className="text-sm sm:text-base font-bold text-[#F8F5F0]">
+                    <span className="text-sm sm:text-base font-bold text-[#F4EFE4]">
                       {item.q}
                     </span>
                   </div>
 
                   <ChevronDown
-                    className={`w-5 h-5 text-[#D4AF37] shrink-0 transition-transform duration-300 ${
+                    className={`w-5 h-5 text-[#D4B25A] shrink-0 transition-transform duration-300 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#C0B7A6] leading-relaxed border-t border-[#D4AF37]/10 animate-fadeIn">
+                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#D3CBB9] leading-relaxed border-t border-[#D4B25A]/10 animate-fadeIn">
                     <p>{item.a}</p>
                   </div>
                 )}
@@ -156,12 +156,12 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
         </div>
 
         {/* Still Have Questions Box */}
-        <div className="glass-gold-card rounded-3xl p-8 border border-[#D4AF37]/30 text-center flex flex-col sm:flex-row items-center justify-between gap-6 bg-gradient-to-r from-[#181818] via-[#141414] to-[#181818]">
+        <div className="glass-gold-card rounded-3xl p-8 border border-[#D4B25A]/30 text-center flex flex-col sm:flex-row items-center justify-between gap-6 bg-gradient-to-r from-[#181818] via-[#01172E] to-[#181818]">
           <div className="text-start">
-            <h3 className="text-lg font-bold font-arabic-heading text-[#F8F5F0] mb-1">
+            <h3 className="text-lg font-bold font-arabic-heading text-[#F4EFE4] mb-1">
               {t.faq.stillHaveQuestions}
             </h3>
-            <p className="text-xs text-[#C0B7A6]">
+            <p className="text-xs text-[#D3CBB9]">
               {lang === 'ar-eg'
                 ? 'فريق كونسيرج ميسورا ومستشارونا متاحين لخدمتك في أي وقت 24/7.'
                 : (lang === 'ar-sa'
@@ -176,7 +176,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
             <button
               type="button"
               onClick={handleWhatsApp}
-              className="px-5 py-2.5 rounded-full text-xs font-bold text-[#25D366] bg-black/60 border border-[#25D366]/40 hover:bg-[#25D366]/10 flex items-center gap-2 cursor-pointer transition-all"
+              className="px-5 py-2.5 rounded-full text-xs font-bold text-[#25D366] bg-[#01172E]/80 border border-[#25D366]/40 hover:bg-[#25D366]/10 flex items-center gap-2 cursor-pointer transition-all"
             >
               <MessageSquare className="w-4 h-4 fill-current" />
               <span>WhatsApp</span>
@@ -184,7 +184,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
 
             <a
               href="#contact"
-              className="px-5 py-2.5 rounded-full text-xs font-bold text-[#0D0D0D] bg-gold-gradient hover:brightness-110 shadow-md shadow-[#D4AF37]/20 flex items-center gap-2 cursor-pointer transition-all"
+              className="px-5 py-2.5 rounded-full text-xs font-bold text-[#041630] bg-gold-gradient hover:brightness-110 shadow-md shadow-[#D4B25A]/20 flex items-center gap-2 cursor-pointer transition-all"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>{t.faq.talkToUs}</span>

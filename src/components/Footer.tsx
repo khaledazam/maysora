@@ -1,140 +1,170 @@
 import React from 'react';
 import { ShieldCheck, Award, Lock, Phone, MapPin } from 'lucide-react';
-import type { Language, TranslationContent } from '../data/translations';
+import type { Language } from '../data/translations';
+import type { ActiveSectorView, GroupCopy } from '../data/groupContent';
 
 interface FooterProps {
   lang: Language;
-  t: TranslationContent;
+  groupCopy: GroupCopy;
+  onNavigateView: (view: ActiveSectorView, anchorId?: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ t }) => {
+export const Footer: React.FC<FooterProps> = ({ lang, groupCopy, onNavigateView }) => {
+  const isEn = lang === 'en';
+
   return (
-    <footer className="relative bg-[#080808] border-t border-[#D4AF37]/20 pt-16 pb-12 text-[#C0B7A6]">
-      
-      {/* Top Ambient Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent" />
-
+    <footer className="relative bg-[#01172E] border-t border-[#1E3561] pt-16 pb-10 text-[#D3CBB9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          
-          {/* Col 1: Brand Info */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+          {/* Col 1: Group Brand */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <picture>
-                <source srcSet="/images/logo.webp" type="image/webp" />
-                <img
-                  src="/images/logo.png"
-                  alt="مجموعة ميسورا - MAYSORA Group"
-                  width={150}
-                  height={50}
-                  className="h-11 sm:h-12 w-auto object-contain drop-shadow-[0_2px_10px_rgba(212,175,55,0.2)]"
-                  loading="lazy"
-                />
-              </picture>
-            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateView('group', 'top')}
+              className="cursor-pointer block"
+            >
+              <img
+                src="/images/logo_navy.png"
+                alt="مجموعة ميسورا - MAYSORA GROUP"
+                width={170}
+                height={54}
+                className="h-12 w-auto object-contain rounded-lg"
+                loading="lazy"
+              />
+            </button>
 
-            <p className="text-xs leading-relaxed text-[#C0B7A6]/80 font-light">
-              {t.footer.tagline}
+            <p className="text-xs leading-relaxed text-[#B7BFD2]">
+              {isEn
+                ? 'MAYSORA Group — Integrated Accounting & Financial Advisory for enterprises alongside VIP Hajj, Umrah & Hospitality services.'
+                : 'مجموعة ميسورا — كيان متكامل يجمع بين الاستشارات المحاسبية والمالية وحلول الأعمال للشركات، وخدمات السياحة وبرامج الحج والعمرة VIP.'}
             </p>
 
-            <a
-              href="#contact"
-              className="flex items-start gap-2 text-xs text-[#FFF0B3] hover:text-[#D4AF37] transition-colors group"
+            <button
+              type="button"
+              onClick={() => onNavigateView('group', 'contact')}
+              className="flex items-start gap-2 text-xs text-[#FFF0B3] hover:text-[#D4B25A] transition-colors text-start cursor-pointer"
             >
-              <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-              <span className="leading-relaxed">مدينة برج العرب الجديدة، حوض سكرة وأبو حمد، الإسكندرية</span>
-            </a>
-
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-[11px] text-[#FFF0B3]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>{t.footer.shariahBadge}</span>
-            </div>
+              <MapPin className="w-4 h-4 text-[#D4B25A] shrink-0 mt-0.5" />
+              <span>مدينة برج العرب الجديدة، حوض سكرة وأبو حمد، الإسكندرية</span>
+            </button>
           </div>
 
-          {/* Col 2: Quick Links */}
+          {/* Col 2: Active Divisions */}
           <div>
-            <h4 className="text-sm font-bold font-arabic-heading text-[#F8F5F0] mb-4">
-              {t.footer.quickLinks}
+            <h4 className="text-sm font-extrabold font-arabic-heading text-[#F4EFE4] mb-4">
+              {isEn ? 'Active Group Divisions' : 'القطاعات الفعالة'}
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <a href="#home" className="hover:text-[#D4AF37] transition-colors">{t.nav.home}</a>
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('group', 'top')}
+                  className="hover:text-[#D4B25A] transition-colors cursor-pointer"
+                >
+                  {groupCopy.nav.home}
+                </button>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#D4AF37] transition-colors">{t.nav.services}</a>
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('finance', 'top')}
+                  className="text-[#D4B25A] font-bold hover:text-[#FFF0B3] transition-colors cursor-pointer"
+                >
+                  {groupCopy.nav.finance}
+                </button>
               </li>
               <li>
-                <a href="#why-us" className="hover:text-[#D4AF37] transition-colors">{t.nav.whyUs}</a>
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('finance', 'work')}
+                  className="hover:text-[#D4B25A] transition-colors cursor-pointer"
+                >
+                  {groupCopy.nav.workSamples}
+                </button>
               </li>
               <li>
-                <a href="#packages" className="hover:text-[#D4AF37] transition-colors">{t.nav.packages}</a>
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('hajj', 'top')}
+                  className="hover:text-[#D4B25A] transition-colors cursor-pointer"
+                >
+                  {groupCopy.hero.hajjTitle}
+                </button>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#D4AF37] transition-colors">{t.nav.contact}</a>
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('group', 'about')}
+                  className="hover:text-[#D4B25A] transition-colors cursor-pointer"
+                >
+                  {groupCopy.nav.about}
+                </button>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Services */}
+          {/* Col 3: Upcoming Group Horizons */}
           <div>
-            <h4 className="text-sm font-bold font-arabic-heading text-[#F8F5F0] mb-4">
-              {t.footer.servicesHeader}
+            <h4 className="text-sm font-extrabold font-arabic-heading text-[#F4EFE4] mb-4">
+              {groupCopy.hero.otherActivitiesTitle}
             </h4>
             <ul className="space-y-2.5 text-xs">
-              <li className="hover:text-[#D4AF37] transition-colors">{t.services.hajjTitle}</li>
-              <li className="hover:text-[#D4AF37] transition-colors">{t.services.finTitle}</li>
-              <li className="hover:text-[#D4AF37] transition-colors">حجز أجنحة فندق الصفوة رويال أوركيد</li>
-              <li className="hover:text-[#D4AF37] transition-colors">طيران خاص وخدمات كونسيرج 24/7</li>
+              {groupCopy.hero.upcomingItems.map((u) => (
+                <li key={u.id} className="flex items-center justify-between gap-2">
+                  <span>{u.title}</span>
+                  <span className="px-2 py-0.5 rounded-full border border-[#8A7440] text-[#E2C26E] text-[10px] font-bold">
+                    {groupCopy.hero.comingSoonLabel}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Col 4: Certifications & Contact Summary */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-bold font-arabic-heading text-[#F8F5F0] mb-4">
-              الترخيص والاعتمادات
+          {/* Col 4: Governance & Contact */}
+          <div className="space-y-3 text-xs">
+            <h4 className="text-sm font-extrabold font-arabic-heading text-[#F4EFE4] mb-4">
+              {isEn ? 'Trust & Direct Contact' : 'الاعتماد والتواصل المباشر'}
             </h4>
-            <div className="space-y-3 text-xs">
-              <div className="flex items-center gap-2 text-[#C0B7A6]">
-                <Award className="w-4 h-4 text-[#D4AF37]" />
-                <span>مرخص من وزارة الحج والعمرة برقم VIP-9920</span>
-              </div>
-              <div className="flex items-center gap-2 text-[#C0B7A6]">
-                <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-                <span>شراكة ضيافة معتمدة مع أجنحة الحرم الفاخرة</span>
-              </div>
-              <div className="flex items-center gap-2 text-[#C0B7A6]">
-                <Lock className="w-4 h-4 text-[#D4AF37]" />
-                <span>حماية وخصوصية تامة لبيانات كبار الشخصيات VIP</span>
-              </div>
-              <div className="pt-2 border-t border-white/10 mt-3 space-y-1.5">
-                <span className="text-[11px] text-[#C0B7A6] block mb-1">فريق التواصل والمستشارين:</span>
-                <a
-                  href="tel:01011860173"
-                  className="flex items-center gap-2 text-xs font-bold text-[#FFF0B3] hover:text-[#D4AF37] transition-colors"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
-                  <span>المهندس أحمد رمضان: <span className="font-mono">01011860173</span></span>
-                </a>
-                <a
-                  href="tel:01017776863"
-                  className="flex items-center gap-2 text-xs font-bold text-[#FFF0B3] hover:text-[#D4AF37] transition-colors"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
-                  <span>الأستاذة سومة شعبان: <span className="font-mono">01017776863</span></span>
-                </a>
-              </div>
+            <div className="flex items-center gap-2">
+              <Award className="w-4 h-4 text-[#D4B25A] shrink-0" />
+              <span>{isEn ? '25+ Years Financial & Management Experience' : 'خبرة +25 عاماً في الإدارة المالية والمحاسبية'}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#D4B25A] shrink-0" />
+              <span>{isEn ? 'Licensed Hajj & Umrah VIP Operations' : 'عمليات حج وعمرة معتمدة وضيافة الحرم'}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Lock className="w-4 h-4 text-[#D4B25A] shrink-0" />
+              <span>{isEn ? 'Strict NDA & Data Confidentiality' : 'سرية تامة لبيانات الشركات وكبار الشخصيات'}</span>
+            </div>
+
+            <div className="pt-3 border-t border-[#1E3561] space-y-1.5">
+              <a
+                href="tel:01011860173"
+                className="flex items-center gap-2 font-bold text-[#FFF0B3] hover:text-[#D4B25A]"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#25D366]" />
+                <span>{isEn ? 'Eng. Ahmed Ramadan:' : 'م. أحمد رمضان:'} <span className="font-mono">01011860173</span></span>
+              </a>
+              <a
+                href="tel:01017776863"
+                className="flex items-center gap-2 font-bold text-[#FFF0B3] hover:text-[#D4B25A]"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#25D366]" />
+                <span>{isEn ? 'Ms. Soma Shaaban:' : 'أ. سومة شعبان:'} <span className="font-mono">01017776863</span></span>
+              </a>
             </div>
           </div>
-
         </div>
 
-        {/* Bottom Rights */}
-        <div className="pt-8 border-t border-[#D4AF37]/15 flex flex-col sm:flex-row items-center justify-between text-xs text-[#E2DACB] gap-4">
-          <p>{t.footer.rights}</p>
-          <p className="text-[11px] text-[#E2DACB]">{t.footer.legal}</p>
+        <div className="pt-6 border-t border-[#1E3561] flex flex-col sm:flex-row items-center justify-between text-xs text-[#B7BFD2] gap-3">
+          <p>© 2026 مجموعة ميسورا · <span className="font-mono">MAYSORA GROUP</span></p>
+          <p className="text-[11px]">
+            {isEn
+              ? 'Accounting & Financial Advisory • Travel, Hajj & Umrah VIP'
+              : 'الاستشارات المحاسبية والمالية • السياحة والحج والعمرة VIP'}
+          </p>
         </div>
-
       </div>
     </footer>
   );

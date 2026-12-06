@@ -2,22 +2,26 @@
 
 @layer base {
   :root {
-    --bg-primary: #0D0D0D;
-    --bg-secondary: #141414;
-    --bg-card: #1A1A1A;
-    --gold-primary: #D4AF37;
-    --gold-secondary: #C9A227;
-    --gold-light: #F4E090;
+    --bg-primary: #041630;
+    --bg-secondary: #01172E;
+    --bg-card: #0A2148;
+    --bg-elevated: #10295A;
+    --gold-primary: #D4B25A;
+    --gold-secondary: #E9CD7E;
+    --gold-light: #FFF0B3;
     --gold-dark: #9A7B1C;
-    --text-primary: #F8F5F0;
-    --text-secondary: #C0B7A6;
-    --border-gold: rgba(212, 175, 55, 0.25);
+    --text-primary: #F4EFE4;
+    --text-secondary: #D3CBB9;
+    --text-muted: #B7BFD2;
+    --border-navy: #1E3561;
+    --border-navy-strong: #2A4475;
+    --border-gold: rgba(212, 178, 90, 0.28);
   }
 
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: 'Inter', 'Cairo', sans-serif;
+    font-family: 'Cairo', 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
     scroll-behavior: smooth;
   }
@@ -27,60 +31,77 @@
     font-family: 'Cairo', 'Tajawal', sans-serif;
   }
 
+  [dir="ltr"] {
+    font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+  }
+
   /* Heading Typography */
   .font-serif-en {
-    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+    font-family: 'Playfair Display', 'Inter', serif;
   }
 
   .font-arabic-heading {
     font-family: 'Cairo', sans-serif;
-    font-weight: 700;
+    font-weight: 800;
   }
 }
 
 /* Gold Gradient Classes */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #FFF0B3 0%, #D4AF37 50%, #AA820A 100%);
+  background: linear-gradient(135deg, #FFF0B3 0%, #D4B25A 52%, #B48A28 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .bg-gold-gradient {
-  background: linear-gradient(135deg, #D4AF37 0%, #C9A227 50%, #9A7B1C 100%);
+  background: linear-gradient(135deg, #E2C26E 0%, #D4B25A 50%, #B48A28 100%);
 }
 
 .bg-gold-subtle-gradient {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(201, 162, 39, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(212, 178, 90, 0.16) 0%, rgba(212, 178, 90, 0.05) 100%);
 }
 
 .border-gold-gradient {
-  border-image: linear-gradient(135deg, #D4AF37, #C9A227, rgba(212, 175, 55, 0.2)) 1;
+  border-image: linear-gradient(135deg, #D4B25A, #E9CD7E, rgba(212, 178, 90, 0.25)) 1;
 }
 
-/* Luxury Glassmorphism */
+/* Royal Navy Luxury Glassmorphism */
 .glass-gold-card {
-  background: rgba(26, 26, 26, 0.75);
+  background: rgba(10, 33, 72, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.2);
-  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(212, 178, 90, 0.24);
+  box-shadow: 0 14px 40px 0 rgba(1, 14, 34, 0.55);
 }
 
 .glass-gold-card:hover {
-  border-color: rgba(212, 175, 55, 0.5);
-  box-shadow: 0 16px 48px 0 rgba(212, 175, 55, 0.15);
+  border-color: rgba(212, 178, 90, 0.55);
+  box-shadow: 0 18px 48px 0 rgba(212, 178, 90, 0.14);
+}
+
+.glass-navy-card {
+  background: rgba(10, 33, 72, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #1E3561;
+  box-shadow: 0 12px 32px 0 rgba(1, 14, 34, 0.45);
+}
+
+.glass-navy-card:hover {
+  border-color: rgba(212, 178, 90, 0.48);
 }
 
 .glass-nav {
-  background: rgba(13, 13, 13, 0.85);
+  background: rgba(1, 23, 46, 0.92);
   backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(30, 53, 97, 0.9);
 }
 
 /* Gold Glow Animation (GPU Composited) */
 @keyframes goldPulse {
   0%, 100% {
-    opacity: 0.9;
+    opacity: 0.92;
     transform: scale(1);
   }
   50% {
@@ -94,17 +115,32 @@
   will-change: transform, opacity;
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.28s ease-out forwards;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D0D0D;
+  background: #01172E;
 }
 ::-webkit-scrollbar-thumb {
-  background: #332B10;
+  background: #1E3561;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4AF37;
+  background: #D4B25A;
 }

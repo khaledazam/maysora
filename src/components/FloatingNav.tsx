@@ -29,7 +29,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ lang }) => {
       <button
         type="button"
         onClick={scrollToTop}
-        className="w-11 h-11 rounded-full bg-black/80 border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#D4AF37] hover:text-[#0D0D0D] hover:bg-gold-gradient flex items-center justify-center shadow-xl shadow-black/60 transition-all cursor-pointer group"
+        className="w-11 h-11 rounded-full bg-[#01172E]/90 border border-[#D4B25A]/45 hover:border-[#D4B25A] text-[#D4B25A] hover:text-[#041630] hover:bg-gold-gradient flex items-center justify-center shadow-xl shadow-black/50 transition-all cursor-pointer group"
         title={lang === 'ar-sa' ? 'الرجوع للأعلى' : (isEn ? 'Scroll to top' : 'الرجوع إلى البداية')}
         aria-label="Scroll to top"
       >

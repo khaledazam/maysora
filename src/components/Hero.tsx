@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Award, Users, TrendingUp, Sparkles, ArrowRight, ArrowLeft } from 'lucide-react';
+import { ShieldCheck, Award, Users, TrendingUp, ArrowRight, ArrowLeft } from 'lucide-react';
 import type { Language, TranslationContent } from '../data/translations';
 
 interface HeroProps {
@@ -16,66 +16,43 @@ export const Hero: React.FC<HeroProps> = ({
   const isRtl = lang !== 'en';
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden">
+    <section id="home" className="relative min-h-[88vh] flex items-center justify-center pt-14 pb-16 overflow-hidden bg-[#041630]">
       
-      {/* Background Image with Dark & Gold Overlay */}
+      {/* Background Image from New MAYSORA Group Identity */}
       <div className="absolute inset-0 z-0">
-        <picture>
-          <source srcSet="/images/hero_bg.webp" type="image/webp" />
-          <img
-            src="/images/hero_bg.jpg"
-            alt={isRtl ? "المسجد الحرام والكعبة المشرفة - باقات الحج والعمرة الفاخرة وأجنحة فندق الصفوة ميسورا" : "Masjid al-Haram Kaaba - Luxury Hajj and Umrah Concierge MAYSORA"}
-            width={1440}
-            height={810}
-            loading="eager"
-            // @ts-ignore
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-full object-cover object-center scale-105 filter brightness-75 contrast-110"
-          />
-        </picture>
-        {/* Layered Luxury Gradient Mask */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D] via-[#0D0D0D]/75 to-[#0D0D0D]/40" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.12)_0%,transparent_70%)]" />
+        <img
+          src="/images/sector_travel.jpg"
+          alt={isRtl ? "الكعبة المشرفة والطيران - مجموعة ميسورا لخدمات الحج والعمرة" : "Masjid al-Haram Kaaba - MAYSORA Group Hajj and Umrah"}
+          width={1440}
+          height={810}
+          loading="eager"
+          decoding="async"
+          className="w-full h-full object-cover object-center opacity-50"
+        />
+        {/* Royal Navy Gradient Mask matching Group Identity */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#01172E]/88 via-[#041630]/78 to-[#041630]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,178,90,0.12)_0%,transparent_70%)]" />
       </div>
 
-      {/* Decorative Golden Ambient Curves & Lines */}
-      <div className="absolute top-1/4 -left-20 w-72 h-72 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Decorative Golden Ambient Curves */}
+      <div className="absolute top-1/4 -left-20 w-72 h-72 bg-[#D4B25A]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-[#C9A227]/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Content Container */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-        
-        {/* Certification Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-gold-card mb-8 animate-gold-pulse">
-          <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-          <span className="text-xs sm:text-sm font-medium text-[#F8F5F0]">
-            {t.hero.badge}
-          </span>
-        </div>
 
-        {/* Hero Official Logo */}
-        <div className="mb-8 flex justify-center">
-          <div className="inline-flex p-3 sm:p-4 rounded-3xl bg-black/60 border border-[#D4AF37]/35 shadow-2xl shadow-[#D4AF37]/20 backdrop-blur-xl hover:scale-105 transition-all">
-            <picture>
-              <source srcSet="/images/logo.webp" type="image/webp" />
-              <img
-                src="/images/logo.png"
-                alt={isRtl ? "شعار مجموعة ميسورا الرسمي لخدمات الحج والعمرة" : "MAYSORA Group Official Logo"}
-                width={260}
-                height={108}
-                loading="eager"
-                decoding="async"
-                className="h-16 sm:h-20 md:h-24 w-auto object-contain drop-shadow-[0_4px_16px_rgba(212,175,55,0.3)]"
-              />
-            </picture>
-          </div>
+        {/* Clean Group Division Eyebrow matching Group Hero */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#01172E]/85 border border-[#D4B25A]/45 backdrop-blur-md mb-6">
+          <span className="w-2 h-2 rounded-full bg-[#D4B25A]" />
+          <span className="text-xs sm:text-sm font-bold text-[#D4B25A] tracking-wide">
+            {isRtl ? 'مجموعة ميسورا · قطاع السياحة والحج والعمرة' : 'MAYSORA GROUP · Travel, Hajj & Umrah'}
+          </span>
         </div>
 
         {/* Main Headline */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
           <span className="sr-only">مجموعة ميسورا لخدمات الحج والعمرة الفاخرة والاقتصادية • MAYSORA Group</span>
-          <span className="block text-[#F8F5F0] font-arabic-heading font-serif-en">
+          <span className="block text-[#F4EFE4] font-arabic-heading font-serif-en">
             {t.hero.title}
           </span>
           <span className="block text-gold-gradient font-arabic-heading font-serif-en mt-1">
@@ -84,15 +61,15 @@ export const Hero: React.FC<HeroProps> = ({
         </h1>
 
         {/* Subheadline */}
-        <p className="max-w-3xl mx-auto text-base sm:text-xl text-[#C0B7A6] font-light leading-relaxed mb-10">
+        <p className="max-w-3xl mx-auto text-base sm:text-xl text-[#D3CBB9] font-light leading-relaxed mb-10">
           {t.hero.subtitle}
         </p>
 
-        {/* Action Buttons */}
-        <div className="flex items-center justify-center mb-16">
+        {/* Action Button */}
+        <div className="flex items-center justify-center mb-14">
           <button
             onClick={onOpenBookingModal}
-            className="w-full sm:w-auto px-10 py-4.5 rounded-full text-base font-bold text-[#0D0D0D] bg-gold-gradient hover:brightness-110 transition-all shadow-xl shadow-[#D4AF37]/25 flex items-center justify-center gap-3 cursor-pointer group"
+            className="w-full sm:w-auto px-10 py-4 rounded-full text-base font-extrabold text-[#041630] bg-gold-gradient hover:brightness-110 transition-all shadow-xl shadow-[#D4B25A]/25 flex items-center justify-center gap-3 cursor-pointer group"
           >
             <span>{t.hero.ctaPackage}</span>
             {isRtl ? (
@@ -104,56 +81,56 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Trust Metric Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-10 border-t border-[#D4AF37]/20 glass-gold-card rounded-2xl p-6 sm:p-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-8 border-t border-[#D4B25A]/20 glass-gold-card rounded-2xl p-6 sm:p-8">
           
           {/* Item 1 */}
           <div className="flex flex-col items-center text-center p-2">
-            <div className="w-10 h-10 rounded-full bg-[#D4AF37]/10 flex items-center justify-center mb-3 text-[#D4AF37]">
+            <div className="w-10 h-10 rounded-full bg-[#D4B25A]/10 flex items-center justify-center mb-3 text-[#D4B25A]">
               <Award className="w-5 h-5" />
             </div>
             <span className="text-2xl sm:text-3xl font-extrabold text-gold-gradient mb-1">
               {t.hero.trustYears}
             </span>
-            <span className="text-xs sm:text-sm text-[#C0B7A6] font-medium">
+            <span className="text-xs sm:text-sm text-[#D3CBB9] font-medium">
               {t.hero.trustYearsLabel}
             </span>
           </div>
 
           {/* Item 2 */}
           <div className="flex flex-col items-center text-center p-2">
-            <div className="w-10 h-10 rounded-full bg-[#D4AF37]/10 flex items-center justify-center mb-3 text-[#D4AF37]">
+            <div className="w-10 h-10 rounded-full bg-[#D4B25A]/10 flex items-center justify-center mb-3 text-[#D4B25A]">
               <Users className="w-5 h-5" />
             </div>
             <span className="text-2xl sm:text-3xl font-extrabold text-gold-gradient mb-1">
               {t.hero.trustPilgrims}
             </span>
-            <span className="text-xs sm:text-sm text-[#C0B7A6] font-medium">
+            <span className="text-xs sm:text-sm text-[#D3CBB9] font-medium">
               {t.hero.trustPilgrimsLabel}
             </span>
           </div>
 
           {/* Item 3 */}
           <div className="flex flex-col items-center text-center p-2">
-            <div className="w-10 h-10 rounded-full bg-[#D4AF37]/10 flex items-center justify-center mb-3 text-[#D4AF37]">
+            <div className="w-10 h-10 rounded-full bg-[#D4B25A]/10 flex items-center justify-center mb-3 text-[#D4B25A]">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <span className="text-2xl sm:text-3xl font-extrabold text-gold-gradient mb-1">
               {t.hero.trustShariah}
             </span>
-            <span className="text-xs sm:text-sm text-[#C0B7A6] font-medium">
+            <span className="text-xs sm:text-sm text-[#D3CBB9] font-medium">
               {t.hero.trustShariahLabel}
             </span>
           </div>
 
           {/* Item 4 */}
           <div className="flex flex-col items-center text-center p-2">
-            <div className="w-10 h-10 rounded-full bg-[#D4AF37]/10 flex items-center justify-center mb-3 text-[#D4AF37]">
+            <div className="w-10 h-10 rounded-full bg-[#D4B25A]/10 flex items-center justify-center mb-3 text-[#D4B25A]">
               <TrendingUp className="w-5 h-5" />
             </div>
             <span className="text-2xl sm:text-3xl font-extrabold text-gold-gradient mb-1">
               {t.hero.trustAssets}
             </span>
-            <span className="text-xs sm:text-sm text-[#C0B7A6] font-medium">
+            <span className="text-xs sm:text-sm text-[#D3CBB9] font-medium">
               {t.hero.trustAssetsLabel}
             </span>
           </div>

@@ -1,6 +1,8 @@
-# robots.txt for MAYSORA
+# robots.txt for MAYSORA Group (https://www.maysoragroup.com)
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
 
 Sitemap: https://www.maysoragroup.com/sitemap.xml
 Host: https://www.maysoragroup.com
