@@ -137,11 +137,14 @@ export const GroupHero: React.FC<GroupHeroProps> = ({
             className="group relative rounded-3xl overflow-hidden border-2 border-[#D4B25A]/75 shadow-2xl shadow-[#D4B25A]/15 min-h-[260px] sm:min-h-[280px] flex flex-col justify-between p-6 sm:p-8 cursor-pointer transition-all duration-300 hover:-translate-y-1"
           >
             {/* Background photo + Navy/Gold Gradient */}
-            <img
-              src="/images/sector_finance.jpg"
-              alt={copy.financeTitle}
-              className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-            />
+            <picture>
+              <source srcSet="/images/fin_consult.webp" type="image/webp" />
+              <img
+                src="/images/fin_consult.jpg"
+                alt={copy.financeTitle}
+                className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+            </picture>
             <div
               className={`absolute inset-0 ${
                 isRtl
@@ -194,11 +197,14 @@ export const GroupHero: React.FC<GroupHeroProps> = ({
             }}
             className="group relative rounded-3xl overflow-hidden border border-[#2A4475] hover:border-[#D4B25A]/70 shadow-2xl min-h-[260px] sm:min-h-[280px] flex flex-col justify-between p-6 sm:p-8 cursor-pointer transition-all duration-300 hover:-translate-y-1"
           >
-            <img
-              src="/images/sector_travel.jpg"
-              alt={copy.hajjTitle}
-              className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-            />
+            <picture>
+              <source srcSet="/images/hero_bg.webp" type="image/webp" />
+              <img
+                src="/images/hero_bg.jpg"
+                alt={copy.hajjTitle}
+                className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+            </picture>
             <div
               className={`absolute inset-0 ${
                 isRtl

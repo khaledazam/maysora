@@ -21,12 +21,12 @@
       <image:caption>الشعار الرسمي لمجموعة ميسورا للاستشارات المحاسبية والمالية والسياحة والحج والعمرة</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.maysoragroup.com/images/sector_finance.jpg</image:loc>
+      <image:loc>https://www.maysoragroup.com/images/fin_consult.jpg</image:loc>
       <image:title>قطاع الاستشارات المحاسبية والمالية وحلول الأعمال</image:title>
       <image:caption>تقارير Power BI وأتمتة الأنظمة المحاسبية ودراسات الجدوى للشركات</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.maysoragroup.com/images/sector_travel.jpg</image:loc>
+      <image:loc>https://www.maysoragroup.com/images/hero_bg.jpg</image:loc>
       <image:title>قطاع السياحة والحج والعمرة VIP</image:title>
       <image:caption>برامج الحج والعمرة الفاخرة والاقتصادية وحجز فنادق الحرم</image:caption>
     </image:image>
@@ -40,7 +40,7 @@
     <priority>0.95</priority>
 
     <image:image>
-      <image:loc>https://www.maysoragroup.com/images/sector_finance.jpg</image:loc>
+      <image:loc>https://www.maysoragroup.com/images/fin_consult.jpg</image:loc>
       <image:title>الاستشارات المحاسبية والمالية ولوحات Power BI - مجموعة ميسورا</image:title>
       <image:caption>أتمتة الأنظمة المحاسبية وتقارير Power BI ودراسات الجدوى بإشراف المدير المالي رمضان عبدالعزيز</image:caption>
     </image:image>

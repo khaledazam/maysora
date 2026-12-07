@@ -18,17 +18,20 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section id="home" className="relative min-h-[88vh] flex items-center justify-center pt-14 pb-16 overflow-hidden bg-[#041630]">
       
-      {/* Background Image from New MAYSORA Group Identity (Clear without heavy tint) */}
+      {/* High-Resolution Kaaba & Masjid al-Haram Background (1376x768) */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <img
-          src="/images/sector_travel.jpg"
-          alt={isRtl ? "الكعبة المشرفة والطيران - مجموعة ميسورا لخدمات الحج والعمرة" : "Masjid al-Haram Kaaba - MAYSORA Group Hajj and Umrah"}
-          width={1440}
-          height={810}
-          loading="eager"
-          decoding="async"
-          className="w-full h-full object-cover object-center"
-        />
+        <picture>
+          <source srcSet="/images/hero_bg.webp" type="image/webp" />
+          <img
+            src="/images/hero_bg.jpg"
+            alt={isRtl ? "الكعبة المشرفة والمسجد الحرام - مجموعة ميسورا لخدمات الحج والعمرة" : "Masjid al-Haram Kaaba - MAYSORA Group Hajj and Umrah"}
+            width={1376}
+            height={768}
+            loading="eager"
+            decoding="async"
+            className="w-full h-full object-cover object-center"
+          />
+        </picture>
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#041630] to-transparent" />
       </div>
 

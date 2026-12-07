@@ -62,16 +62,23 @@ export const FinancePortalPage: React.FC<FinancePortalPageProps> = ({
       {!compactHomePreview && (
         <section className="relative py-16 sm:py-20 bg-[#01172E] border-b border-[#1E3561] overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <img
-              src="/images/sector_finance.jpg"
-              alt={copy.breadcrumbCurrent}
-              className="w-full h-full object-cover object-center"
-            />
+            <picture>
+              <source srcSet="/images/fin_consult.webp" type="image/webp" />
+              <img
+                src="/images/fin_consult.jpg"
+                alt={copy.breadcrumbCurrent}
+                width={800}
+                height={447}
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover object-center"
+              />
+            </picture>
             <div
               className={`absolute inset-0 ${
                 isRtl
-                  ? 'bg-gradient-to-l from-[#01172E]/90 via-[#041630]/55 to-transparent'
-                  : 'bg-gradient-to-r from-[#01172E]/90 via-[#041630]/55 to-transparent'
+                  ? 'bg-gradient-to-l from-[#01172E]/88 via-[#041630]/45 to-transparent'
+                  : 'bg-gradient-to-r from-[#01172E]/88 via-[#041630]/45 to-transparent'
               }`}
             />
             <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#041630] to-transparent" />

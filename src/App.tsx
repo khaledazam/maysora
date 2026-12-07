@@ -162,7 +162,7 @@ export function App() {
           ? 'Smart accounting advisory, financial control, Power BI executive dashboards, Excel/Power Query/VBA automation, and feasibility studies with 25+ years of KSA & Egypt experience.'
           : 'استشارات محاسبية وضبط مالي، لوحات Power BI، أتمتة أنظمة Excel وPower Query وربط QuickBooks وFoodics، ودراسات الجدوى للشركات في السعودية ومصر والعالم.',
         canonicalPath: '/finance',
-        ogImage: `${SITE_BASE_URL}/images/sector_finance.jpg`,
+        ogImage: `${SITE_BASE_URL}/images/fin_consult.jpg`,
       },
       hajj: {
         title: isEn
@@ -172,7 +172,7 @@ export function App() {
           ? 'Bespoke VIP Hajj & Umrah packages, October Umrah programs, Al Safwah Royal Orchid & Fairmont suites facing the Kaaba, and 24/7 private concierge.'
           : 'برامج الحج والعمرة الملكية VIP وعمرة شهر أكتوبر الاقتصادية من برج العرب وسفنكس والقاهرة، وأجنحة فندق الصفوة رويال أوركيد وفيرمونت المطلة على الكعبة المشرفة.',
         canonicalPath: '/hajj',
-        ogImage: `${SITE_BASE_URL}/images/648211000.jpg.jpeg`,
+        ogImage: `${SITE_BASE_URL}/images/hero_bg.jpg`,
       },
     };
 
