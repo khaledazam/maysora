@@ -66,7 +66,7 @@ export const ROLE_PRESETS: Record<StaffRole, { label: string; description: strin
       canViewClients: true,
       canEditClients: true,
       canUseWhatsApp: true,
-      canManagePrices: false,
+      canManagePrices: true,
       canManageHotels: true,
       canExportData: true,
       canManageStaff: false,

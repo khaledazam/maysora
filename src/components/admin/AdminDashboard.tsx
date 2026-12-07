@@ -471,8 +471,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
         
         {/* Navigation Tabs Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 border-b border-white/10 pb-4">
-          <nav className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0" aria-label="أقسام لوحة التحكم">
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-8 border-b border-white/10 pb-4">
+          <nav className="flex flex-wrap items-center gap-2" aria-label="أقسام لوحة التحكم">
             <button
               onClick={() => setActiveTab('overview')}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 shrink-0 ${
@@ -617,7 +617,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite, on
           </nav>
 
           {/* Quick Action Buttons */}
-          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <div className="flex items-center gap-2 shrink-0 justify-end">
             {admin?.permissions?.canExportData && (
               <button
                 onClick={() => exportBookingsToCSV(bookings)}
