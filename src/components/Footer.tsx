@@ -45,7 +45,11 @@ export const Footer: React.FC<FooterProps> = ({ lang, groupCopy, onNavigateView 
               className="flex items-start gap-2 text-xs text-[#FFF0B3] hover:text-[#D4B25A] transition-colors text-start cursor-pointer"
             >
               <MapPin className="w-4 h-4 text-[#D4B25A] shrink-0 mt-0.5" />
-              <span>مدينة برج العرب الجديدة، حوض سكرة وأبو حمد، الإسكندرية</span>
+              <span>
+                {isEn
+                  ? 'Aswaq Al-Madina Mall, New Borg El Arab City, Alexandria'
+                  : 'مول أسواق المدينة، مدينة برج العرب الجديدة، الإسكندرية'}
+              </span>
             </button>
           </div>
 

@@ -498,12 +498,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 {isEn ? 'MAYSORA Group Headquarters' : 'مقر مجموعة ميسورا الرئيسي'}
               </h3>
               <p className="text-xs text-[#D3CBB9] mt-0.5">
-                مدينة برج العرب الجديدة، حوض سكرة وأبو حمد، الإسكندرية
+                {isEn
+                  ? 'Aswaq Al-Madina Mall, New Borg El Arab City, Alexandria'
+                  : 'مول أسواق المدينة، مدينة برج العرب الجديدة، الإسكندرية'}
               </p>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               <a
-                href="https://www.google.com/maps/dir/?api=1&destination=%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%AD%D9%88%D8%B6%20%D8%B3%D9%83%D8%B1%D8%A9%20%D9%88%D8%A3%D8%A8%D9%88%20%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9"
+                href="https://www.google.com/maps/dir/?api=1&destination=%D9%85%D9%88%D9%84%20%D8%A3%D8%B3%D9%88%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%D8%8C%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold text-[#041630] bg-gold-gradient hover:brightness-110 shadow-md transition-all"
@@ -512,7 +514,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <span>{isEn ? 'Directions' : 'الاتجاهات عبر الخريطة'}</span>
               </a>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%AD%D9%88%D8%B6%20%D8%B3%D9%83%D8%B1%D8%A9%20%D9%88%D8%A3%D8%A8%D9%88%20%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9"
+                href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%88%D9%84%20%D8%A3%D8%B3%D9%88%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%D8%8C%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#FFF0B3] bg-[#0A2148] hover:bg-[#10295A] border border-[#2A4475] transition-all"
@@ -526,7 +528,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           <div className="rounded-3xl overflow-hidden border border-[#1E3561] shadow-2xl h-80 sm:h-[400px] relative">
             <iframe
               title="موقع مقر مجموعة ميسورا الرئيسي على خريطة Google"
-              src="https://maps.google.com/maps?q=%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%AD%D9%88%D8%B6%20%D8%B3%D9%83%D8%B1%D8%A9%20%D9%88%D8%A3%D8%A8%D9%88%20%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=%D9%85%D9%88%D9%84%20%D8%A3%D8%B3%D9%88%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%D8%8C%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9&t=&z=15&ie=UTF8&iwloc=&output=embed"
               className="w-full h-full border-0 filter contrast-105"
               loading="lazy"
               allowFullScreen
@@ -548,7 +550,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               </div>
               <p className="text-xs text-[#D3CBB9] leading-relaxed">
-                مدينة برج العرب الجديدة، حوض سكرة وأبو حمد، الإسكندرية
+                {isEn
+                  ? 'Aswaq Al-Madina Mall, New Borg El Arab City, Alexandria'
+                  : 'مول أسواق المدينة، مدينة برج العرب الجديدة، الإسكندرية'}
               </p>
             </div>
           </div>

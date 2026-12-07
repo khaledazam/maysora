@@ -145,7 +145,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
         <div class="header">
           <div class="badge">MAYSORA PRIVATE CLIENT CONCIERGE</div>
           <div class="title">${titleText}</div>
-          <div class="subtitle">المقر الرئيسي: مدينة برج العرب الجديدة، حوض سكرة وأبو حمد • الموقع الرسمي: maysoragroup.com</div>
+          <div class="subtitle">المقر الرئيسي: مول أسواق المدينة، مدينة برج العرب الجديدة، الإسكندرية • الموقع الرسمي: maysoragroup.com</div>
         </div>
 
         <div class="grid">

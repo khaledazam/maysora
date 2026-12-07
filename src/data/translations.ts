@@ -580,7 +580,7 @@ export const translations: Record<Language, TranslationContent> = {
       executiveRole: 'المستشار التنفيذي العام ومسؤول كبار الشخصيات',
       executivePhone: '01011860173',
       executiveDisplayPhone: '+20 101 186 0173 (01011860173)',
-      address: 'مدينة برج العرب الجديدة، حوض سكرة وأبو حمد، الإسكندرية',
+      address: 'مول أسواق المدينة، مدينة برج العرب الجديدة، الإسكندرية',
       hours: 'متاحون على مدار الساعة لخدمة كبار الشخصيات (24/7)',
       successMessage: 'تمام يا فندم! استلمنا طلبك وهنتواصل معاك في أقرب وقت.'
     },
@@ -968,7 +968,7 @@ export const translations: Record<Language, TranslationContent> = {
       executiveRole: 'المستشار التنفيذي العام ومسؤول كبار الشخصيات',
       executivePhone: '01011860173',
       executiveDisplayPhone: '+20 101 186 0173 (01011860173)',
-      address: 'مدينة برج العرب الجديدة، حوض سكرة وأبو حمد، الإسكندرية',
+      address: 'مول أسواق المدينة، مدينة برج العرب الجديدة، الإسكندرية',
       hours: 'متاحون على مدار الساعة لخدمة كبار الشخصيات (24/7)',
       successMessage: 'أبشر بسعدك! تم استلام طلبك وبنتواصل معك خلال أقرب وقت.'
     },
@@ -1355,7 +1355,7 @@ export const translations: Record<Language, TranslationContent> = {
       executiveRole: 'المستشار التنفيذي العام ومسؤول كبار الشخصيات',
       executivePhone: '01011860173',
       executiveDisplayPhone: '+20 101 186 0173 (01011860173)',
-      address: 'مدينة برج العرب الجديدة، حوض سكرة وأبو حمد، الإسكندرية',
+      address: 'مول أسواق المدينة، مدينة برج العرب الجديدة، الإسكندرية',
       hours: 'من الأحد إلى الخميس: 9:00 صباحاً - 6:00 مساءً (دعم الطوارئ 24/7)',
       successMessage: 'تم استلام طلبك بنجاح! سيتواصل معك مستشار ميسورا الخاص خلال ساعات قليلة.'
     },
@@ -1742,7 +1742,7 @@ export const translations: Record<Language, TranslationContent> = {
       executiveRole: 'Executive Managing Director & VIP Concierge',
       executivePhone: '01011860173',
       executiveDisplayPhone: '+20 101 186 0173 (01011860173)',
-      address: 'New Borg El Arab City, Hod Sokara & Abu Hamad, Alexandria, Egypt',
+      address: 'Aswaq Al-Madina Mall, New Borg El Arab City, Alexandria, Egypt',
       hours: 'Sun - Thu: 9:00 AM - 6:00 PM (24/7 Emergency Support)',
       successMessage: 'Thank you! Your request has been received. A senior MAYSORA advisor will contact you within hours.'
     },
