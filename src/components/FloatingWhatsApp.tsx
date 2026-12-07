@@ -39,8 +39,8 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang, active
       ? 'Chat with Hajj & Umrah Concierge'
       : 'Chat with MAYSORA Advisory Team'
     : activeView === 'hajj'
-    ? 'تواصل مع مستشار الحج والعمرة (01011860173)'
-    : 'واتساب الأعمال — مجموعة ميسورا (01011860173)';
+    ? 'تواصل مع مستشار الحج والعمرة'
+    : 'واتساب الأعمال — مجموعة ميسورا';
 
   return (
     <div className={`fixed bottom-6 ${!isEn ? 'left-6' : 'right-6'} z-40 group`}>

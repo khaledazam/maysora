@@ -6,6 +6,7 @@ import {
   Users,
   Landmark,
   Phone,
+  MessageSquare,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
@@ -136,14 +137,26 @@ export const GroupAboutSection: React.FC<GroupAboutSectionProps> = ({
                   </div>
                 </div>
 
-                <a
-                  href={`tel:${member.phone}`}
-                  dir="ltr"
-                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#041630] border border-[#2A4475] hover:border-[#D4B25A] text-xs font-mono font-bold text-[#FFF0B3] transition-colors"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#D4B25A]" />
-                  <span>{member.phone}</span>
-                </a>
+                <div className="shrink-0 flex items-center gap-2">
+                  <a
+                    href={`https://wa.me/2${member.phone.replace(/^0/, '0')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 hover:bg-[#25D366] text-[#25D366] hover:text-white text-xs font-bold transition-colors"
+                    aria-label={isRtl ? `تواصل واتساب مع ${member.name}` : `WhatsApp ${member.name}`}
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>{isRtl ? 'واتساب' : 'WhatsApp'}</span>
+                  </a>
+                  <a
+                    href={`tel:${member.phone}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#041630] border border-[#2A4475] hover:border-[#D4B25A] text-xs font-bold text-[#FFF0B3] transition-colors"
+                    aria-label={isRtl ? `اتصال مباشر مع ${member.name}` : `Call ${member.name}`}
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#D4B25A]" />
+                    <span>{isRtl ? 'اتصال' : 'Call'}</span>
+                  </a>
+                </div>
               </div>
             ))}
           </div>

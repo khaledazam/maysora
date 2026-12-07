@@ -186,10 +186,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </span>
                     <a
                       href="tel:01011860173"
-                      dir="ltr"
-                      className="text-lg font-bold text-[#FFF0B3] font-mono tracking-wider hover:text-[#D4B25A] transition-colors block"
+                      className="text-sm sm:text-base font-bold text-[#FFF0B3] hover:text-[#D4B25A] transition-colors inline-flex items-center gap-1.5 underline decoration-[#D4B25A]/50 underline-offset-4 mt-0.5"
                     >
-                      01011860173
+                      {isEn ? 'Tap to Call Direct Executive Line' : 'اضغط للاتصال بالخط التنفيذي المباشر'}
                     </a>
                   </div>
                 </div>
@@ -239,26 +238,48 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-[#F4EFE4] mb-1">{t.contact.callUs}</h4>
-                  <div className="text-xs text-[#D3CBB9] leading-relaxed space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <span>{isEn ? 'Eng. Ahmed Ramadan:' : 'م. أحمد رمضان:'}</span>
-                      <a
-                        href="tel:01011860173"
-                        className="text-[#FFF0B3] font-mono font-bold hover:text-[#D4B25A]"
-                        dir="ltr"
-                      >
-                        01011860173
-                      </a>
+                  <div className="text-xs text-[#D3CBB9] leading-relaxed space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold text-[#F4EFE4]">
+                        {isEn ? 'Eng. Ahmed Ramadan' : 'م. أحمد رمضان'}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <a
+                          href="https://wa.me/201011860173"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1 rounded-lg bg-[#25D366]/15 border border-[#25D366]/35 text-[#25D366] hover:bg-[#25D366] hover:text-white font-bold transition-colors"
+                        >
+                          {isEn ? 'WhatsApp' : 'واتساب'}
+                        </a>
+                        <a
+                          href="tel:01011860173"
+                          className="px-2.5 py-1 rounded-lg bg-[#041630] border border-[#2A4475] hover:border-[#D4B25A] text-[#FFF0B3] font-bold transition-colors"
+                        >
+                          {isEn ? 'Call' : 'اتصال مباشر'}
+                        </a>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span>{isEn ? 'Ms. Soma Shaaban:' : 'أ. سومة شعبان:'}</span>
-                      <a
-                        href="tel:01017776863"
-                        className="text-[#FFF0B3] font-mono font-bold hover:text-[#D4B25A]"
-                        dir="ltr"
-                      >
-                        01017776863
-                      </a>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold text-[#F4EFE4]">
+                        {isEn ? 'Ms. Soma Shaaban' : 'أ. سومة شعبان'}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <a
+                          href="https://wa.me/201017776863"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1 rounded-lg bg-[#25D366]/15 border border-[#25D366]/35 text-[#25D366] hover:bg-[#25D366] hover:text-white font-bold transition-colors"
+                        >
+                          {isEn ? 'WhatsApp' : 'واتساب'}
+                        </a>
+                        <a
+                          href="tel:01017776863"
+                          className="px-2.5 py-1 rounded-lg bg-[#041630] border border-[#2A4475] hover:border-[#D4B25A] text-[#FFF0B3] font-bold transition-colors"
+                        >
+                          {isEn ? 'Call' : 'اتصال مباشر'}
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>

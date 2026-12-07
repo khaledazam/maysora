@@ -138,21 +138,53 @@ export const Footer: React.FC<FooterProps> = ({ lang, groupCopy, onNavigateView 
               <span>{isEn ? 'Strict NDA & Data Confidentiality' : 'سرية تامة لبيانات الشركات وكبار الشخصيات'}</span>
             </div>
 
-            <div className="pt-3 border-t border-[#1E3561] space-y-1.5">
-              <a
-                href="tel:01011860173"
-                className="flex items-center gap-2 font-bold text-[#FFF0B3] hover:text-[#D4B25A]"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>{isEn ? 'Eng. Ahmed Ramadan:' : 'م. أحمد رمضان:'} <span className="font-mono">01011860173</span></span>
-              </a>
-              <a
-                href="tel:01017776863"
-                className="flex items-center gap-2 font-bold text-[#FFF0B3] hover:text-[#D4B25A]"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>{isEn ? 'Ms. Soma Shaaban:' : 'أ. سومة شعبان:'} <span className="font-mono">01017776863</span></span>
-              </a>
+            <div className="pt-3 border-t border-[#1E3561] space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-[#F4EFE4]">
+                  {isEn ? 'Eng. Ahmed Ramadan' : 'م. أحمد رمضان'}
+                </span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href="https://wa.me/201011860173"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#25D366] hover:underline font-bold"
+                  >
+                    {isEn ? 'WhatsApp' : 'واتساب'}
+                  </a>
+                  <span className="text-[#2A4475]">•</span>
+                  <a
+                    href="tel:01011860173"
+                    className="inline-flex items-center gap-1 font-bold text-[#FFF0B3] hover:text-[#D4B25A]"
+                  >
+                    <Phone className="w-3 h-3 text-[#D4B25A]" />
+                    <span>{isEn ? 'Call' : 'اتصال'}</span>
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-[#F4EFE4]">
+                  {isEn ? 'Ms. Soma Shaaban' : 'أ. سومة شعبان'}
+                </span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href="https://wa.me/201017776863"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#25D366] hover:underline font-bold"
+                  >
+                    {isEn ? 'WhatsApp' : 'واتساب'}
+                  </a>
+                  <span className="text-[#2A4475]">•</span>
+                  <a
+                    href="tel:01017776863"
+                    className="inline-flex items-center gap-1 font-bold text-[#FFF0B3] hover:text-[#D4B25A]"
+                  >
+                    <Phone className="w-3 h-3 text-[#D4B25A]" />
+                    <span>{isEn ? 'Call' : 'اتصال'}</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

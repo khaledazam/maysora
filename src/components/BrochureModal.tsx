@@ -145,7 +145,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
         <div class="header">
           <div class="badge">MAYSORA PRIVATE CLIENT CONCIERGE</div>
           <div class="title">${titleText}</div>
-          <div class="subtitle">المقر الرئيسي: مدينة برج العرب الجديدة، حوض سكرة وأبو حمد • هاتف: 01011860173</div>
+          <div class="subtitle">المقر الرئيسي: مدينة برج العرب الجديدة، حوض سكرة وأبو حمد • الموقع الرسمي: maysoragroup.com</div>
         </div>
 
         <div class="grid">
@@ -178,7 +178,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
         </div>
 
         <div class="footer">
-          <p>جميع الحقوق محفوظة © مجموعة ميسورا 2026 • للتواصل المباشر: 01011860173 - 01017776863</p>
+          <p>جميع الحقوق محفوظة © مجموعة ميسورا 2026 • للتواصل المباشر عبر الموقع: <a href="https://www.maysoragroup.com/#contact" style="color:#8A7440;font-weight:bold">تواصل مع فريق ميسورا</a></p>
         </div>
         <script>
           window.onload = function() {
