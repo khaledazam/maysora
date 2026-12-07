@@ -58,14 +58,14 @@ export const GroupHero: React.FC<GroupHeroProps> = ({
   };
 
   return (
-    <section id="home" className="relative pt-20 pb-14 bg-[#041630] overflow-hidden">
+    <section id="home" className="relative pt-[72px] pb-14 bg-[#041630] overflow-hidden">
       {/* Panoramic Borg El Arab + Alexandria Skyline Background */}
-      <div className="relative">
+      <div className="relative min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] flex items-center justify-center">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <img
             src="/images/group_hero_bg.jpg"
             alt="مجموعة ميسورا - من برج العرب إلى آفاق عالمية"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-top"
             loading="eager"
           />
           {/* Minimal bottom edge blend only so the photo stays clear and vivid without any blue tint layer */}
@@ -73,7 +73,7 @@ export const GroupHero: React.FC<GroupHeroProps> = ({
         </div>
 
         {/* Hero Headline & Primary CTAs */}
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 text-center">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#01172E]/85 border border-[#D4B25A]/55 backdrop-blur-md mb-5 shadow-lg">
             <span className="w-2 h-2 rounded-full bg-[#D4B25A]" />
             <span className="text-xs sm:text-sm font-bold text-[#D4B25A] tracking-wide">

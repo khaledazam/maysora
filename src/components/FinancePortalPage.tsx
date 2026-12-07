@@ -60,33 +60,12 @@ export const FinancePortalPage: React.FC<FinancePortalPageProps> = ({
     <div className={compactHomePreview ? '' : 'pt-20 bg-[#041630]'}>
       {/* Full Dedicated Sector Hero (only when in dedicated #/finance view) */}
       {!compactHomePreview && (
-        <section className="relative py-16 sm:py-20 bg-[#01172E] border-b border-[#1E3561] overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <picture>
-              <source srcSet="/images/fin_consult.webp" type="image/webp" />
-              <img
-                src="/images/fin_consult.jpg"
-                alt={copy.breadcrumbCurrent}
-                width={800}
-                height={447}
-                loading="eager"
-                decoding="async"
-                className="w-full h-full object-cover object-center"
-              />
-            </picture>
-            <div
-              className={`absolute inset-0 ${
-                isRtl
-                  ? 'bg-gradient-to-l from-[#01172E]/88 via-[#041630]/45 to-transparent'
-                  : 'bg-gradient-to-r from-[#01172E]/88 via-[#041630]/45 to-transparent'
-              }`}
-            />
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#041630] to-transparent" />
-          </div>
+        <section className="relative py-14 sm:py-20 bg-gradient-to-b from-[#01172E] to-[#041630] border-b border-[#1E3561] overflow-hidden">
+          <div className="absolute top-0 left-1/3 w-[480px] h-[480px] bg-[#D4B25A]/5 rounded-full blur-[120px] pointer-events-none" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Breadcrumb */}
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#B7BFD2] mb-6">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#B7BFD2] mb-8">
               <button
                 type="button"
                 onClick={() => onNavigateView('group', 'top')}
@@ -98,37 +77,66 @@ export const FinancePortalPage: React.FC<FinancePortalPageProps> = ({
               <span className="text-[#FFF0B3] font-bold">{copy.breadcrumbCurrent}</span>
             </div>
 
-            <div className="max-w-3xl space-y-5">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0A2148] border border-[#D4B25A]/45 text-xs font-bold text-[#D4B25A]">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{copy.badge}</span>
-              </span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              {/* Text Column */}
+              <div className="lg:col-span-7 space-y-5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0A2148] border border-[#D4B25A]/45 text-xs font-bold text-[#D4B25A]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{copy.badge}</span>
+                </span>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold font-arabic-heading text-[#F4EFE4] leading-tight">
-                {copy.title}
-                <span className="block text-gold-gradient mt-1">{copy.titleHighlight}</span>
-              </h1>
+                <h1 className="text-3xl sm:text-5xl font-extrabold font-arabic-heading text-[#F4EFE4] leading-tight">
+                  {copy.title}
+                  <span className="block text-gold-gradient mt-1">{copy.titleHighlight}</span>
+                </h1>
 
-              <p className="text-base sm:text-lg text-[#D3CBB9] leading-relaxed">
-                {copy.subtitle}
-              </p>
+                <p className="text-base sm:text-lg text-[#D3CBB9] leading-relaxed">
+                  {copy.subtitle}
+                </p>
 
-              <div className="flex flex-wrap gap-3.5 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenFinanceModal(copy.breadcrumbCurrent)}
-                  className="px-7 py-3.5 rounded-full bg-gold-gradient text-[#041630] font-extrabold text-sm sm:text-base shadow-xl shadow-[#D4B25A]/20 hover:brightness-110 transition-all flex items-center gap-2 cursor-pointer"
-                >
-                  <span>{copy.ctaConsult}</span>
-                  <ArrowIcon className="w-4 h-4" />
-                </button>
+                <div className="flex flex-wrap gap-3.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onOpenFinanceModal(copy.breadcrumbCurrent)}
+                    className="px-7 py-3.5 rounded-full bg-gold-gradient text-[#041630] font-extrabold text-sm sm:text-base shadow-xl shadow-[#D4B25A]/20 hover:brightness-110 transition-all flex items-center gap-2 cursor-pointer"
+                  >
+                    <span>{copy.ctaConsult}</span>
+                    <ArrowIcon className="w-4 h-4" />
+                  </button>
 
-                <a
-                  href="#work"
-                  className="px-7 py-3.5 rounded-full bg-[#0A2148] border border-[#2A4475] hover:border-[#D4B25A] text-[#F4EFE4] font-bold text-sm sm:text-base transition-all"
-                >
-                  {copy.ctaSamples}
-                </a>
+                  <a
+                    href="#work"
+                    className="px-7 py-3.5 rounded-full bg-[#0A2148] border border-[#2A4475] hover:border-[#D4B25A] text-[#F4EFE4] font-bold text-sm sm:text-base transition-all"
+                  >
+                    {copy.ctaSamples}
+                  </a>
+                </div>
+              </div>
+
+              {/* Crisp Framed Visual Column (Native 800x447 resolution without stretching/pixelation) */}
+              <div className="lg:col-span-5">
+                <div className="relative rounded-3xl overflow-hidden border-2 border-[#D4B25A]/45 shadow-2xl shadow-black/50 bg-[#0A2148]">
+                  <picture>
+                    <source srcSet="/images/fin_consult.webp" type="image/webp" />
+                    <img
+                      src="/images/fin_consult.jpg"
+                      alt={copy.breadcrumbCurrent}
+                      width={800}
+                      height={447}
+                      loading="eager"
+                      decoding="async"
+                      className="w-full h-auto object-cover aspect-video block"
+                    />
+                  </picture>
+                  <div className="px-5 py-3.5 bg-[#01172E]/95 border-t border-[#1E3561] flex items-center justify-between gap-2 text-xs">
+                    <span className="font-bold text-[#FFF0B3]">
+                      {isRtl ? 'Power BI • أتمتة الأنظمة • دراسات الجدوى' : 'Power BI • Automation • Feasibility'}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#D4B25A] font-bold">
+                      +25 YRS
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
